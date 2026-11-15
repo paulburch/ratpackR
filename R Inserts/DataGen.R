@@ -162,7 +162,7 @@ DataGen <- function(Istock,Year,BioPreds)
             else
             {
               # Account for ageing error
-              NsampLength <- Stock[[Istock]]$Data$CAA.spec[IassArea,Itype,Year,Ifleet]/2
+              NsampLength <- Stock[[Istock]]$Data$CAA.spec[IassArea,Itype,Year,Ifleet]/Nsex   # FIX R17 (review 2): was /2 whatever Nsex is, so one-sex stocks (P.cod, Morwong) got half the specified CAA sample
               LenSampleSize <- as.vector(rmultinom(1,NsampLength,prob=Expected))
               
               # Now generate the conditional data
