@@ -1359,7 +1359,8 @@ Do.Project <- function(Isim)
     # Solve for F by fleet and stock (depends on version of the code)
     if (General$MultiStock.Version=="Yes")
      {
-      if(Stock[[Istock]]$Ass$TAC.management=="No") {print("Not coded"); stopping}
+      for (Istock in 1:General$Nstocks)   # FIX R12 (review 2): test every stock (Istock was left over from the loop above, so only the last stock was tested)
+      if(Stock[[Istock]]$Ass$TAC.management=="No") stop("Multispecies F solver is not coded for stocks without TAC management (Tier 5): ",General$Stock.Names[Istock])
       
       # Lets start with the species for which we can apply Hybrid
       for (Istock in 1:General$Nstocks)
