@@ -60,6 +60,7 @@ SetSpec <- function(Isim,Istock,StockName,Seed)
   FileName2 <- paste0(Input.Folder,StockName,".EM")
   AssInput <- read.table(FileName2,header=F,col.names=paste0("C",1:220),fill=T,comment="?")
   FileName3 <- paste0(Input.Folder,StockName,".OM.SAV")
+  if (!file.exists(FileName3)) FileName3 <- paste0(Input.Folder,StockName,".OM.Sav")   # FIX R8: the multispecies input folders use .OM.Sav (matters on Linux)
   load(FileName3)
 
   StockDetails <- NULL
@@ -1872,8 +1873,8 @@ SetSpec <- function(Isim,Istock,StockName,Seed)
   if (Growth.Model==2)
    {
     Ass$SS_Richards <- Richards
-    Ass$SS_Richards_Phase <- rep(-1,Nsex); Index <- which(AssInput[,1]=="#SS:parameter_Richards_phase");if (length(Index)!=0) Ass$SS_Kappa_Phase <- as.numeric(AssInput[Index,1+1:Nsex])
-    Ass$SS_Richards_Bias <- 1.0; Index <- which(AssInput[,1]=="#SS:Richards.est.Bias");                 if (length(Index)!=0) Ass$SS_Kappa_Bias <- as.numeric(AssInput[Index,2])
+    Ass$SS_Richards_Phase <- rep(-1,Nsex); Index <- which(AssInput[,1]=="#SS:parameter_Richards_phase");if (length(Index)!=0) Ass$SS_Richards_Phase <- as.numeric(AssInput[Index,1+1:Nsex])   # FIX R8 (review 2): was SS_Kappa_Phase
+    Ass$SS_Richards_Bias <- 1.0; Index <- which(AssInput[,1]=="#SS:Richards.est.Bias");                 if (length(Index)!=0) Ass$SS_Richards_Bias <- as.numeric(AssInput[Index,2])   # FIX R8: was SS_Kappa_Bias
    }
   Ass$SS_CV1 <- CV1
   Ass$SS_CV1_Phase <- rep(-1,Nsex); Index <- which(AssInput[,1]=="#SS:parameter_CV1_phase");if (length(Index)!=0) Ass$SS_CV1_Phase <- as.numeric(AssInput[Index,1+1:Nsex])
@@ -1945,7 +1946,7 @@ SetSpec <- function(Isim,Istock,StockName,Seed)
   Ass$SS_early_dev_yr1 <- 0;         Index <- which(AssInput[,1]=="#SS:Rec_dev_early_start");  if (length(Index)!=0) Ass$SS_early_dev_yr1 <- as.numeric(AssInput[Index,2])
   Ass$SS_max_bias_adjust <- 1;       Index <- which(AssInput[,1]=="#SS:Max_bias_adjust");      if (length(Index)!=0) Ass$SS_max_bias_adjust <- as.numeric(AssInput[Index,2])
 
-  Ass$EarlyDevsEst <- rep(0,MaxAge); Use.Early.DevsEst <- 0
+  Ass$EarlyDevsEst <- rep(0,MaxAge); Use.Early.DevsEst <- 0; Ass$n.earlyDevsEst <- 0   # FIX R8: default when #Early_devs_est is absent (was NULL, which stopped the next lines)
   Index <- which(AssInput[,1]=="#Early_devs_est")
   if (length(Index) > 0) Ass$n.earlyDevsEst<- as.numeric(AssInput[Index,2]);
   if (length(Index) > 0 & Ass$n.earlyDevsEst > 0) Ass$EarlyDevsEst <- as.numeric(AssInput[Index+1,1:Ass$n.earlyDevsEst]);
