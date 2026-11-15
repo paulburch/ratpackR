@@ -1089,9 +1089,15 @@ SetSpec <- function(Isim,Istock,StockName,Seed)
   # for (Iyear in 1:Nhist)
   #  F.Selex.Inp[Open.fleets[Ifleet],Ifleet,Iyear] <- OM.obj$Fleet.F.data[Iyear,Ifleet] 
   # FIX #15: fill the input F from the SS assessment (OM.obj from the .OM.SAV file); same F in every area open to the fleet
-  if (exists("OM.obj") && !is.null(OM.obj$Fleet.F.data))
+  # FIX R1 (review 2): only for CatchType 3, and only if Fleet.F.data has the OM's years and catch fleets. The multispecies .OM.Sav files keep
+  # the original fleets and years, so the unconditional fill stopped every run on "Inputs CSIROM/" and "Inputs OtherM/" (subscript out of bounds)
+  if (CatchType==3)
+   {
+    if (!exists("OM.obj",inherits=FALSE) || is.null(OM.obj$Fleet.F.data) || nrow(OM.obj$Fleet.F.data) < Nhist || ncol(OM.obj$Fleet.F.data) != General$Ncat_fleet)
+     stop("#Catches:Project_type 3 needs OM.obj$Fleet.F.data in the .OM.SAV file, with a row for each of the ",Nhist," historical years and a column for each of the ",General$Ncat_fleet," catch fleets")
    for (Iarea in 1:Narea) for (Ifleet in 1:General$Ncat_fleet) for (Iyear in 1:Nhist)
     F.Selex.Inp[Iarea,Ifleet,Iyear] <- OM.obj$Fleet.F.data[Iyear,Ifleet]*StockDetails$UseFleet[Iarea,Ifleet,Iyear]
+   }
   StockDetails$F.Selex.Inp <- F.Selex.Inp
   if (FullOutput==T) cat("Done: Catch\n")
 
