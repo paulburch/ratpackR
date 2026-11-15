@@ -1506,7 +1506,7 @@ Do.Insurance <- function(Isim,Istock,Year)
   Proj$SSB0 <- R0* sprf0
   Proj$Ftarget <- Ftarget
   Proj$Inflect <- Stock[[Istock]]$Ass$C_inflect
-  Proj$CutOff <- Stock[[Istock]]$Ass$C_NoF
+  Proj$CutOff <- abs(Stock[[Istock]]$Ass$C_NoF)   # FIX R6 (review 2): ReadIn makes C_NoF negative as a flag for the SS forecast file; Project() needs the cut-off itself
 
   # Economics parameters
   Proj$Price <- Stock[[Istock]]$Price
