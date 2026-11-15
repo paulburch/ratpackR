@@ -118,7 +118,7 @@ PGMSY <- function(TACs,Iyear,Years=c(1,2))
   for (Istock in 1:General$Nstocks) 
    {
     TACs[Istock,,,YYEAR] <-  TACs[Istock,,,YYEAR] *  TAC.muliplier[Istock]
-    if (sum(TACs[Istock,,,YYEAR]) < Stock[[Istock]]$Ass$Min.TAC) TACs[Istock,,,YYEAR] <- TACs[Istock,,,YYEAR]/sum(TACs[Istock,,,YYEAR])*Stock[[Istock]]$Ass$Min.TAC
+    if (sum(TACs[Istock,,,YYEAR]) < Stock[[Istock]]$Ass$Min.TAC) TACs[Istock,,,YYEAR] <- (TACs[Istock,,,YYEAR]+1.0e-10)/sum(TACs[Istock,,,YYEAR]+1.0e-10)*Stock[[Istock]]$Ass$Min.TAC   # FIX R11: as above
    }
   write("TAC.muliplier",file=DebugFile,append=T)
   write(TAC.muliplier,file=DebugFile,append=T)
@@ -170,7 +170,7 @@ Indicator.species.TACS <- function(TACs,Iyear,Years=c(1,2))
      General$Multi$Link.Species[Iyear,Istock] <<- General$Indicator.Species[Istock]
      General$Multi$Indicator.Adjustment[Iyear,Istock] <<- Ratio
      #print(c(Ratio,This.TAC[Istock]))
-     TACs[Istock,,,YYEAR] <- This.TAC[Istock]*TACs[Istock,,,YYEAR]/sum(TACs[Istock,,,YYEAR])
+     TACs[Istock,,,YYEAR] <- This.TAC[Istock]*(TACs[Istock,,,YYEAR]+1.0e-10)/sum(TACs[Istock,,,YYEAR]+1.0e-10)   # FIX R11 (review 2): a zero TAC gave 0/0 = NaN; split as AdjustTACS does
      write(c("Adjusted: ",Istock,General$Indicator.Species[Istock],Ratio,Last.TAC[Istock],sum(TACs[Istock,,,YYEAR])),ncol=10,file=DebugFile,append=T)
    } 
 
