@@ -2076,6 +2076,7 @@ Run_Tier4a<- function(Isim,Istock,Year,Plot=T)
        {
         Index3 <- Index[Index2]
         TheYear <- Stock[[Istock]]$Data$IndexData.Used[Iarea,Index3,1]-Stock[[Istock]]$YrOffset
+        if (TheYear < 1 || TheYear > Year) next   # FIX R4 (review 2): rows delayed by Run_Assessment have a negative year; IndexVl[-4004,k] <- Val overwrote the whole column
         Val <- Stock[[Istock]]$Data$IndexData.Used[Iarea,Index3,4]
         CV <- Stock[[Istock]]$Data$IndexData.Used[Iarea,Index3,5]
         IndexVl[TheYear,FleetCnt]<- Val 
