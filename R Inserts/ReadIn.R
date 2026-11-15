@@ -9,22 +9,37 @@ CheckError <- function(Value,Name)
 
 # ===================================================================================================================================
 
-Fill.time.var <- function(Icol,I.time,AllInput,Index,TimePar,Nsex,LastYr)
+# FIX R2 (review 2): the #Growth:Time-varying table is written with the SS parameter values, so with parameter offset approach 2 or 3 the
+# male columns hold log offsets from the female value (and with approach 1 a male value of 0 means "same as females"). They were used as
+# natural-scale values (Blue.grenadier: male M 0.029, male L_at_Amax -0.108 from the first table year). Time.var.value converts them.
+Time.var.value <- function(Icol,I.time,AllInput,Index,Isex,Offset)
+ {
+  Val <- as.numeric(AllInput[Index+1+I.time,Icol[Isex]])
+  if (Isex==2 && length(Icol)>=2)
+   {
+    Fem <- as.numeric(AllInput[Index+1+I.time,Icol[1]])
+    if (Offset %in% c(2,3)) Val <- Fem*exp(Val)
+    if (Offset==1 && Val==0) Val <- Fem
+   }
+  return(Val)
+ }
+
+Fill.time.var <- function(Icol,I.time,AllInput,Index,TimePar,Nsex,LastYr,Offset=1)
  {
   Yr1 <- as.numeric(AllInput[Index+1+I.time,1])
   for (Isex in 1:Nsex)
    for (t in Yr1:LastYr) 
-    TimePar[t,Isex] <- as.numeric(AllInput[Index+1+I.time,Icol[Isex]])
+    TimePar[t,Isex] <- Time.var.value(Icol,I.time,AllInput,Index,Isex,Offset)
   return(TimePar)
 }
 
-Fill.time.var2 <- function(Icol,I.time,AllInput,Index,TimePar,Nsex,LastYr)
+Fill.time.var2 <- function(Icol,I.time,AllInput,Index,TimePar,Nsex,LastYr,Offset=1)
 {
   Yr1 <- as.numeric(AllInput[Index+1+I.time,1])
   for (Isex in 1:Nsex)
    for (t in Yr1:LastYr) 
-    if (as.numeric(AllInput[Index+1+I.time,Icol[Isex]]) != 0)
-     TimePar[Isex,,t] <- as.numeric(AllInput[Index+1+I.time,Icol[Isex]])
+    if (Time.var.value(Icol,I.time,AllInput,Index,Isex,Offset) != 0)
+     TimePar[Isex,,t] <- Time.var.value(Icol,I.time,AllInput,Index,Isex,Offset)
   return(TimePar)
 }
 
@@ -196,6 +211,7 @@ SetSpec <- function(Isim,Istock,StockName,Seed)
   Mbase <- matrix(0,nrow=Nsex,ncol=MaxAge)
   for (Isex in 1:Nsex) Mbase[Isex,] <-as.numeric(AllInput[Index+Isex,1:MaxAge]); 
   StockDetails$Mbase <- Mbase
+  TV.Offset <- 1; Index <- which(AssInput[,1]=="#SS:parameter_offset_approach"); if (length(Index)>0) TV.Offset <- as.numeric(AssInput[Index,2])   # FIX R2
   StockDetails$M0 <- array(0,dim=c(Nsex,MaxAge,Nhist+General$Nproj+1))
   for (Iyear in 1:(Nhist+General$Nproj+1))StockDetails$M0[,,Iyear] <- Mbase
   set.seed(NextSeed); NextSeed <- floor(runif(1,1,1000000))
@@ -208,7 +224,7 @@ SetSpec <- function(Isim,Istock,StockName,Seed)
     Icol <- which(substr(AllInput[Index+1,],1,12)=="NatM_uniform")
     if (length(Icol)>0)
       for (I.time in 1:N.time.varying)
-        StockDetails$M0 <- Fill.time.var2(Icol,I.time,AllInput,Index,StockDetails$M0,Nsex,Nhist+General$Nproj+1)
+        StockDetails$M0 <- Fill.time.var2(Icol,I.time,AllInput,Index,StockDetails$M0,Nsex,Nhist+General$Nproj+1,TV.Offset)
    } # Time-varying
  
   StockDetails$Mcat.Index <- rep(0,Nhist+General$Nproj+1)
@@ -350,21 +366,21 @@ SetSpec <- function(Isim,Istock,StockName,Seed)
     Icol <- which(substr(AllInput[Index+1,],1,9)=="L_at_Amin")
     if (length(Icol)>0)
     for (I.time in 1:N.time.varying)
-      LenA1TV <- Fill.time.var(Icol,I.time,AllInput,Index,LenA1TV,Nsex,Nhist+General$Nproj+1)
+      LenA1TV <- Fill.time.var(Icol,I.time,AllInput,Index,LenA1TV,Nsex,Nhist+General$Nproj+1,TV.Offset)
     Icol <- which(substr(AllInput[Index+1,],1,9)=="L_at_Amax")
     if (length(Icol)>0)
       for (I.time in 1:N.time.varying)
-        LenA2TV <- Fill.time.var(Icol,I.time,AllInput,Index,LenA2TV,Nsex,Nhist+General$Nproj+1)
+        LenA2TV <- Fill.time.var(Icol,I.time,AllInput,Index,LenA2TV,Nsex,Nhist+General$Nproj+1,TV.Offset)
     Icol <- which(substr(AllInput[Index+1,],1,9)=="VonBert_K")
     if (length(Icol)>0)
       for (I.time in 1:N.time.varying)
-        KappaTV <- Fill.time.var(Icol,I.time,AllInput,Index,KappaTV,Nsex,Nhist+General$Nproj+1)
+        KappaTV <- Fill.time.var(Icol,I.time,AllInput,Index,KappaTV,Nsex,Nhist+General$Nproj+1,TV.Offset)
     if (Growth.Model==2)
     {
      Icol <- which(substr(AllInput[Index+1,],1,8)=="Richards")
      if (length(Icol)>0)
       for (I.time in 1:N.time.varying)
-        RichardsTV <- Fill.time.var(Icol,I.time,AllInput,Index,RichardsTV,Nsex,Nhist+General$Nproj+1)
+        RichardsTV <- Fill.time.var(Icol,I.time,AllInput,Index,RichardsTV,Nsex,Nhist+General$Nproj+1,TV.Offset)
     }
   } # Time-varying
  
