@@ -2203,9 +2203,10 @@ Run_Tier4b<- function(Isim,Istock,Year)
   Cpue.area <-Stock[[Istock]]$Ass$Tier4b$Cpue_Area
   Cpue.Index <- Stock[[Istock]]$Ass$Tier4b$Cpue_Index
   Index <- which(Stock[[Istock]]$Data$IndexData.Used[Cpue.area,,3]==Cpue.Index)
-  Cpue1 <- Stock[[Istock]]$Data$IndexData.Used[Cpue.area,Index,]
+  Cpue1 <- matrix(Stock[[Istock]]$Data$IndexData.Used[Cpue.area,Index,],nrow=length(Index))   # FIX R5 (review 2): keep a matrix when only one row matches
   Index <- which(Cpue1[,1] %in% Yr1:Yr2)
-  Cpue1 <- Cpue1[Index,]
+  Cpue1 <- Cpue1[Index,,drop=FALSE]   # FIX R5
+  if (nrow(Cpue1)==0) stop("Tier 4b: no CPUE values for index ",Cpue.Index," in the reference years ",Yr1,"-",Yr2)   # FIX R5
   Cpue.target <- Stock[[Istock]]$Ass$Tier4b$Cpue_target_mult * mean(Cpue1[,4])
    
   # Recent CpUE
@@ -2213,11 +2214,12 @@ Run_Tier4b<- function(Isim,Istock,Year)
   Cpue.area <-Stock[[Istock]]$Ass$Tier4b$Cpue_Area
   Cpue.Index <- Stock[[Istock]]$Ass$Tier4b$Cpue_Index
   Index <- which(Stock[[Istock]]$Data$IndexData.Used[Cpue.area,,3]==Cpue.Index)
-  Cpue1 <- Stock[[Istock]]$Data$IndexData.Used[Cpue.area,Index,]
+  Cpue1 <- matrix(Stock[[Istock]]$Data$IndexData.Used[Cpue.area,Index,],nrow=length(Index))   # FIX R5 (review 2): keep a matrix when only one row matches
   Yrs <- Stock[[Istock]]$YrOffset+Year+c(-1*Cpue.Yrs:0)
   Index <- which(Cpue1[,1] %in% Yrs)
-  Cpue1 <- Cpue1[Index,]
+  Cpue1 <- Cpue1[Index,,drop=FALSE]   # FIX R5
   #print(Cpue1)
+  if (nrow(Cpue1)==0) stop("Tier 4b: no CPUE values for index ",Cpue.Index," in the last ",Cpue.Yrs+1," years before ",Stock[[Istock]]$YrOffset+Year+1)   # FIX R5
   CpueAvg <-  mean(Cpue1[,4])
 
   # Catch for the last year
