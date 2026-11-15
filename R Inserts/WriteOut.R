@@ -40,7 +40,7 @@ WriteBiol <- function(Istock,FileName,FolderResults)
   }
  
   write("\n#Time-varying parameters",file=FileName,append=T)
-  for (Sex in 1:Nsex)
+  for (Isex in 1:Nsex)   # FIX R7 (review 2): was Sex, so the body used the left-over Isex (= Nsex) and wrote the last sex Nsex times
   for (Year in 1:(Nhist+General$Nproj))
     write(c(Isex,Year+YrOffset,
             format(round(Stock[[Istock]]$LenA1TV[Year,Isex],6)),format(round(Stock[[Istock]]$LenA2TV[Year,Isex],6)),
@@ -144,7 +144,7 @@ WriteBiol <- function(Istock,FileName,FolderResults)
   write("\n_Recruitment deviations ",file=FileName,append=T)
   write(c("#_Year rec_dev"),ncol=MaxAge+3,file=FileName,append=T)
   for (Year in 1:(Nhist+General$Nproj))
-   write(paste0(Year+YrOffset," ",format(round(Stock[[Istock]]$Rec_devs[Year],6),width=8)),file=FileName,append=T)  
+   write(paste0(Year+YrOffset," ",paste(format(round(Stock[[Istock]]$Rec_devs[,Year],6),width=8),collapse=" ")),file=FileName,append=T)   # FIX R7: one column per area (was Rec_devs[Year], a linear index into the area x year matrix)
   
   print(FileName)
   Species <- substr(FileName,18,nchar(FileName))
@@ -202,11 +202,11 @@ WriteLog <- function(Isim,Istock,FileName)
     }
     if (Stock[[Istock]]$Ass$Type=="Tier_4a")
      {
-      cat(paste0("HCR = ",Stock[[Istock]]$Ass$BDM_alpha," ; ",Stock[[Istock]]$Ass$BDM_beta," ; ",Stock[[Istock]]$Ass$BDM_DT4.target,"\n"),file=FileName,append=T)  
+      cat(paste0("HCR = ",Stock[[Istock]]$Ass$Tier4a$alpha," ; ",Stock[[Istock]]$Ass$Tier4a$beta," ; ",Stock[[Istock]]$Ass$Tier4a$DT4.target,"\n"),file=FileName,append=T)     # FIX R7: the Tier 4a settings are in Ass$Tier4a (BDM_* no longer exist, so the line was blank)
     }
     cat("#Variability_constaints\n",file=FileName,append=T)
     cat(paste0("    #Minimum_TAC: ",Stock[[Istock]]$Ass$Min.TAC,"\n"),file=FileName,append=T)
-    cat(paste0("    #Min_and_Max_change: ",Stock[[Istock]]$Ass$Beta1," ; ",Stock[[Istock]]$Ass$Beta1,"\n"),file=FileName,append=T)
+    cat(paste0("    #Min_and_Max_change: ",Stock[[Istock]]$Ass$Beta1," ; ",Stock[[Istock]]$Ass$Beta2,"\n"),file=FileName,append=T)   # FIX R7: second value is the maximum change (Beta2)
     cat(paste0("    #Last_TAC: ",Stock[[Istock]]$Ass$Last.TAC,"\n"),file=FileName,append=T)
     if (General$PGMSY.Primary.Species[Istock]>0) cat(paste0("#Byproduct species for PGMSY; linked to ",General$Stock.Names[General$PGMSY.Primary.Species[Istock]],"\n"),file=FileName,append=T)
     if (General$Indicator.Species[Istock]>0) cat(paste0("#Indicated species; linked to ",General$Stock.Names[General$Indicator.Species[Istock]],"\n"),file=FileName,append=T)
