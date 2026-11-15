@@ -537,7 +537,7 @@ Write_ctl <- function(Folder,Istock,Iarea,Year)
       if (Ass$SS_parameter_offset_approach==1)
        {
         Initial.val <- Ass$SS_Mbase[2,1]*Ass$SS_M_Bias; if (Ass$SS_M_Bias < 0)  Initial.val <- -1*Ass$SS_M_Bias;
-        cat(Do_Jitter(Istock,2,Initial.val,Ass$SS_M_Phase[1],Bound_mult,Jitter_SD,Ass$SS_parameter_offset_approach,TV=TV),"# NatM_uniform_Mal_GP_1\n",file=file.name,append=T)
+        cat(Do_Jitter(Istock,2,Initial.val,Ass$SS_M_Phase[2],Bound_mult,Jitter_SD,Ass$SS_parameter_offset_approach,TV=TV),"# NatM_uniform_Mal_GP_1\n",file=file.name,append=T)
        }
       if (Ass$SS_parameter_offset_approach %in% c(2,3) )
        cat(Do_Jitter(Istock,2,0.0,Ass$SS_M_Phase[2],Bound_mult,Jitter_SD,2,TV=TV),"# NatM_uniform_Mal_GP_1\n",file=file.name,append=T)
