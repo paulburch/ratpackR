@@ -1090,7 +1090,7 @@ Do.Project <- function(Isim)
          if (Stock[[Istock]]$CatchType==1) Fout <- HybridA(Istock,1,Stock[[Istock]]$Equilbrium.catch,Initial.Eqn=F)
          if (Stock[[Istock]]$CatchType==2) Fout <- Stock[[Istock]]$Equilbrium.catch
        }
-       if (Stock[[Istock]]$Use_init_F=="T") Fout <- matrix(Stock[[Istock]]$Set_initial_F[1:Ncat_fleet],nrow=Narea,ncol=Ncat_fleet)
+       if (Stock[[Istock]]$Use_init_F=="T") Fout <- matrix(Stock[[Istock]]$Set_initial_F[1:Ncat_fleet],nrow=Narea,ncol=Ncat_fleet,byrow=T)   # FIX R9 (review 2): one F per fleet, repeated over areas (column-wise fill mixed the fleets when Narea > 1)
        
        # Calculate Z an project catches
        NtempZ <- array(0,dim=c(Narea,Nsex,MaxAge))
@@ -1182,7 +1182,7 @@ Do.Project <- function(Isim)
       if (FullOutput==T) print(c("Year",Istock,Iyear,Stock[[Istock]]$Nhist))
       # Apply Hybrid (or not)
       if (Stock[[Istock]]$CatchType==1) Fout <- HybridA(Istock,Iyear,Stock[[Istock]]$CatchInp[Iyear,])
-      if (Stock[[Istock]]$CatchType==2) Fout <- Stock[[Istock]]$CatchInp[Iyear,]
+      if (Stock[[Istock]]$CatchType==2) Fout <- matrix(Stock[[Istock]]$CatchInp[Iyear,],nrow=Narea,ncol=Ncat_fleet,byrow=T)   # FIX R9: as above
       if (Stock[[Istock]]$CatchType==3) Fout <- Stock[[Istock]]$F.Selex.Inp[,,Iyear]
       Fout <- matrix(Fout,nrow=Narea,ncol=Ncat_fleet)
       for (Iarea in 1:Narea) for (Ifleet in 1:Ncat_fleet) Stock[[Istock]]$FullF[Iarea,Ifleet,Iyear] <<- Fout[Iarea,Ifleet]
