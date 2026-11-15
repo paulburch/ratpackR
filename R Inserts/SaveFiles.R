@@ -73,7 +73,7 @@ write.out.Gen2 <- function(Gen.obj,RunFolder4,RunType="Not Test",Spec.Names,Meti
   write("# Number of species",RunFolder4,append=T)
   write(Nspec,RunFolder4,append=T)
   write("# Stocks-per-species",RunFolder4,append=T)
-  write(rep(1,Nspec),RunFolder4,append=T)
+  write(rep(1,Nspec),ncol=Nspec,RunFolder4,append=T)   # FIX R16
   write("# Species/stock names",RunFolder4,append=T)
   write(paste(Spec.Names),RunFolder4,append=T)
   write("#Number_of_catch_fleets",RunFolder4,append=T)
@@ -673,7 +673,7 @@ write.out.EM <- function(OM.obj,EM.obj,RunFolder3,Control.Rule.Type,Byproduct.sp
   
   write("#Ass_Basic.NassArea 1",RunFolder3,append=T) 
   write("#Ass_Basic.AssAreas",RunFolder3,append=T) 
-  write(rep(1,OM.OBJ$nareas),RunFolder3,append=T) 
+  write(rep(1,OM.OBJ$nareas),ncol=OM.OBJ$nareas,RunFolder3,append=T)   # FIX R16
   write("",RunFolder3,append=T) 
 
   write("# Stock Synthesis stuff",RunFolder3,append=T)
@@ -978,7 +978,7 @@ write.out.EM <- function(OM.obj,EM.obj,RunFolder3,Control.Rule.Type,Byproduct.sp
   write("",RunFolder3,append=T)
   write("#Reallocation_specifications:Option 0  (0=None, 1=pre-specified, 2=close some fisheries)",RunFolder3,append=T)
   write("#Reallocation_specifications:Values",RunFolder3,append=T)
-  write(rep(1, nfleet.catch),RunFolder3,append=T)
+  write(rep(1, nfleet.catch),ncol=nfleet.catch,RunFolder3,append=T)   # FIX R16 (review 2): write() wraps at 5 values; the reader takes one row
 
   write("",RunFolder3,append=T)
   write("#Constraints:Min_TAC 0",RunFolder3,append=T)
