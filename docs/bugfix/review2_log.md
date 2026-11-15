@@ -23,12 +23,16 @@ corrections (there is no R10); `#n` are the items of `docs/bug_review.md`.
 - **Regression after every correction:** the 23 checks in `docs/bug_checks.R`, and the
   Tier 4a P.cod run (4 areas), compared file by file with a baseline made on this PC from the
   unchanged `bugfix-experiments` code. All 16 corrections left both unchanged.
-- **Not yet run: the Stock Synthesis cases** (`E1`, `E2`, `E99` and the parallel run of
-  `tests/run_all.sh`). On this PC, r4ss 1.52.1 cannot read the report of the SS build in
-  `CodeBase/` (the cloud tests used r4ss 1.56.0), and the r4ss update was not complete when
-  this log was written. Run `bash tests/run_all.sh --full` once r4ss loads. None of the
-  corrections touches the path those cases use (Silver.warehou: one sex, one area, no CAA
-  data, Tier 1), so no change is expected.
+- **Full regression at the end (16 November 2026):** `bash tests/run_all.sh --full` (the checks,
+  `E1`, `E2`, Tier 4a P.cod, `E99` and the 2-simulation parallel run) was run on this PC on the
+  code before the review (`bugfix-experiments`, `8451da0`) and on `bugfix-review2`, with
+  r4ss 1.56.0. **Every output file of every case is identical** between the two (11, 10, 10,
+  10 and 10 files). The Stock Synthesis cases could not be run during the review itself,
+  because r4ss 1.52.1 could not read the report of the SS build in `CodeBase/`.
+- **Committed references:** `tests/reference/` was made on Linux. On this Windows PC both
+  code versions differ from it in a few files at a tolerance of 1e-6 (`E2` 1 file, Tier 4a
+  1, `E99` 2, parallel 5), as `tests/README.md` warns for another machine or SS build. The
+  references were not changed.
 
 ## Result for the earlier fixes
 
