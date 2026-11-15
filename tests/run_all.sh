@@ -10,7 +10,7 @@
 # Work files go to Temp/tests/ (git-ignored). Needs the Linux set-up (setup_linux.sh).
 set -u
 cd "$(dirname "$0")/.."
-ROOT=$(pwd); REF=tests/reference; OUT=Temp/tests; TOL=${RATPACK_TOL:-1e-8}
+ROOT=$(pwd); REF=${RATPACK_REF:-tests/reference}; OUT=Temp/tests; TOL=${RATPACK_TOL:-1e-8}
 FULL=0; UPDATE=0
 for a in "$@"; do case $a in --full) FULL=1;; --update) UPDATE=1;; *) echo "unknown option $a"; exit 2;; esac; done
 [ -f "$HOME/ratpack-env/activate.sh" ] && source "$HOME/ratpack-env/activate.sh"
