@@ -968,6 +968,7 @@ GetRefs <- function(Istock,AveF,Iyear,Target)
   
   Outs <- NULL
   Outs$Ftar_SPR <- Ftar_SPR
+  Outs$F40_SPR <- Ftar_SPR   # FIX R3 (review 2): Run_Tier5 reads Outs$F40_SPR (its Target is 0.4), which did not exist, so Fout became numeric(0)
   Outs$Ftar_SSB <- Ftar_SSB
   Outs$FMSY <- FMSY
   return(Outs)

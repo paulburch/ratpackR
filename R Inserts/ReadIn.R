@@ -2283,7 +2283,7 @@ SetSpec <- function(Isim,Istock,StockName,Seed)
    {
     Ass$Tier5$Option <- as.numeric(AssInput[Index,2])
     Ass$TAC.management <- "No"
-    if (Ass$Tier5$Option %in% c(1,21)) 
+    if (Ass$Tier5$Option != 0)   # FIX R3 (review 2): every option except 0 uses the mean F over these years (was options 1 and 21 only)
      {
       Index <- which(AssInput[,1]=="#Tier_5:Years");
       Ass$Tier5$Years <-as.numeric(AssInput[Index,c(2,3)])

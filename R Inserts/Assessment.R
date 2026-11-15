@@ -2254,6 +2254,7 @@ Run_Tier5<- function(Isim,Istock,Year,Plot=T)
 
   # Find the mean F (and normalize it)
   MeanF <- array(0,dim=c(Narea,Ncat_fleet)) 
+  if (Option != 0)   # FIX R3 (review 2): option 0 (zero catch) has no #Tier_5:Years, so this loop stopped with "argument of length 0"
   for (Iarea in 1:Narea)
     for (Ifleet in 1:Ncat_fleet)
     {
@@ -2328,7 +2329,7 @@ Run_Tier5<- function(Isim,Istock,Year,Plot=T)
     else
       Fmult <- (Depl-Alpha)/(BMSY_prox-Alpha) 
     if (FullOutput==T) cat(YearProj,SSB_Current/B0,Fmult,"\n")
-    Outs <- GetRefs(Istock,MeanF,YearProj,FMSY_pro)
+    Outs <- GetRefs(Istock,MeanF,YearProj,FMSY_prox)   # FIX R3: was FMSY_pro (object not found)
     # Set the SPR
     Fout <- MeanF*Fmult*Outs$F40_SPR
   }
@@ -2358,7 +2359,7 @@ Run_Tier5<- function(Isim,Istock,Year,Plot=T)
     else
       Fmult <- (Depl-Alpha)/(BMSY_prox-Alpha) 
     if (FullOutput==T) cat(YearProj,SSB_Current/B0,Fmult,"\n")
-    Outs <- GetRefs(Istock,MeanF,YearProj,FMSY_pro)
+    Outs <- GetRefs(Istock,MeanF,YearProj,FMSY_prox)   # FIX R3: was FMSY_pro (object not found)
     # Set the SPR
     Fout <- MeanF*Fmult*Outs$F40_SPR
   }
@@ -2398,7 +2399,7 @@ Run_Tier5<- function(Isim,Istock,Year,Plot=T)
     else
       Fmult <- (Depl-Alpha)/(BMSY_prox-Alpha) 
     if (FullOutput==T) cat(YearProj,SSB_Current/B0,Fmult,"\n")
-    Outs <- GetRefs(Istock,MeanF,YearProj,FMSY_pro)
+    Outs <- GetRefs(Istock,MeanF,YearProj,FMSY_prox)   # FIX R3: was FMSY_pro (object not found)
     # Set the SPR
     Fout <- MeanF*Fmult*Outs$F40_SPR
    }
@@ -2498,7 +2499,7 @@ Run_Tier5<- function(Isim,Istock,Year,Plot=T)
     else
       Fmult <- (Depl-Alpha)/(BMSY_prox-Alpha) 
     if (FullOutput==T) cat(YearProj,SSB_Current/B0,Fmult,"\n")
-    Outs <- GetRefs(Istock,MeanF,YearProj,FMSY_pro)
+    Outs <- GetRefs(Istock,MeanF,YearProj,FMSY_prox)   # FIX R3: was FMSY_pro (object not found)
     # Set the SPR
     Fout <- MeanF*Fmult*Outs$F40_SPR
    }
