@@ -151,6 +151,7 @@ DataGen <- function(Istock,Year,BioPreds)
             if (Itype==2) ExpectedV <- ExpectedV + Stock[[Istock]]$CatchAtLenTot[Iarea,Ifleet,,,Year]-Stock[[Istock]]$CatchAtLenRet[Iarea,Ifleet,,,Year]+1.0e-10
             if (Itype==3) ExpectedV <- ExpectedV + Stock[[Istock]]$CatchAtLenTot[Iarea,Ifleet,,,Year]+1.0e-10
           }
+          set.seed(Stock[[Istock]]$Data$CAA.seeds[IassArea,Itype,Year,Ifleet])   # FIX #37: CAA has its own seeds (was the marginal-age seeds); FIX R14 (review 2): set once, before the sex loop, so females and males do not share one random stream
           for (Isex in 1:Nsex)
           {
             if (Nsex==1) Expected <- ExpectedV[1,]
@@ -161,7 +162,6 @@ DataGen <- function(Istock,Year,BioPreds)
             else
             {
               # Account for ageing error
-              set.seed(Stock[[Istock]]$Data$CAA.seeds[IassArea,Itype,Year,Ifleet])   # FIX #37: CAA has its own seeds (was the marginal-age seeds)
               NsampLength <- Stock[[Istock]]$Data$CAA.spec[IassArea,Itype,Year,Ifleet]/2
               LenSampleSize <- as.vector(rmultinom(1,NsampLength,prob=Expected))
               
